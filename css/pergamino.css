@@ -1,0 +1,93 @@
+/* ---------- Tema pergamino ---------- */
+body { color: #5a2f16;
+  background: repeating-linear-gradient(0deg, #8a5a2b0c 0 2px, transparent 2px 6px),
+              radial-gradient(ellipse at center, #f8e8c4 35%, #e6c791 80%, #c9a166); }
+#cielo, #luces { display: none; }
+.app { padding-left: 22px; padding-right: 22px; }
+h1 { background: none; color: #7a1024; animation: none; filter: none; text-shadow: 0 2px 0 #fff8; }
+#resumen, #aviso { opacity: 1; font-weight: 700; }
+#texto { color: #5a2f16; background: #fff8e6cc; border: 2px solid #9a5b2c88; }
+#texto::placeholder { color: #8a6a4a; }
+.boton { background: linear-gradient(135deg, #a8213c, #6d0b20); box-shadow: 0 4px 10px #5a2f1655; }
+.suave, #cerrar { color: #5a2f16; background: #fff8e6cc; box-shadow: inset 0 0 0 2px #9a5b2c88; }
+#repisa { background: none; border: 0; box-shadow: none; }
+#repisa h2 { color: #7a1024; text-shadow: none; }
+.frasco { color: #5a2f16; padding-top: 8px; }
+.frasco::after { height: 10px; border-top: 2px solid #c49058; background: linear-gradient(#a87444, #6b4122); box-shadow: 0 6px 8px #5a2f1655; }
+.vacio { opacity: .6; }
+.lleno { filter: drop-shadow(0 0 8px #ffb300aa); }
+.dibujo { position: relative; width: 92px; height: 118px; margin-bottom: 4px; }
+.dibujo svg { width: 100%; height: 100%; overflow: visible; }
+.estrellitas { position: absolute; left: 20px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap-reverse; justify-content: center;
+  line-height: 1; font-size: .75rem; }
+.estrellitas em { font-style: normal; -webkit-text-stroke: .6px #7a4a10; }
+.etiqueta { display: none; }
+.rotulo { font-size: .85rem; text-transform: capitalize; }
+canvas { filter: drop-shadow(0 8px 10px #5a2f1640); }
+nav h2 { color: #7a1024; }
+.escenario::after { height: 10px; }
+
+.adorno { position: fixed; z-index: 0; pointer-events: none; }
+.app { z-index: 1; }
+.adorno svg { width: 100%; height: 100%; display: block; }
+.esquina { width: 90px; height: 90px; opacity: .75; }
+.si { top: 2px; left: 2px; } .sd { top: 2px; right: 2px; transform: scaleX(-1); }
+.ii { bottom: 2px; left: 2px; transform: scaleY(-1); } .id { bottom: 2px; right: 2px; transform: scale(-1); }
+.rosa { z-index: 2; right: -14px; bottom: -8px; width: 70px; height: 128px; }
+.mariposa { z-index: 2; top: 64px; right: 12px; width: 44px; height: 36px; animation: volar 3s ease-in-out infinite alternate; }
+@keyframes volar { to { transform: translate(-10px, 8px) rotate(-12deg); } }
+.pareja { z-index: 2; width: 74px; height: 58px; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 3px 3px #0004); animation: saltito 2.4s ease-in-out infinite alternate; }
+@keyframes saltito { to { translate: 0 -5px; } }
+.p1 { top: 4px; left: 4px; rotate: -10deg; }
+.p2 { bottom: 2px; left: 2px; rotate: 8deg; animation-delay: -1s; }
+.p3 { top: 4px; right: 4px; rotate: 10deg; animation-delay: -.5s; }
+.mariposa { top: 72px; }
+@media (min-width: 700px) {
+  .pareja { width: 160px; height: 125px; } .p1 { top: 25%; left: 6%; } .p3 { top: 40%; right: 7%; } .p2 { bottom: 12%; left: 8%; }
+  .rosa { width: 150px; height: 275px; right: 3%; } .esquina { width: 180px; height: 180px; }
+}
+
+/* Espacio para que los dibujos no tapen nada */
+.app { padding-top: 54px; padding-bottom: 62px; }
+h1 { font-size: min(9.5vw, 2.5rem); }
+.mariposa { top: 12px; right: calc(50% - 22px); }
+.rosa { width: 52px; height: 96px; right: -8px; }
+
+.cartel { z-index: 2; bottom: 4px; left: calc(50% - 70px); width: 140px; height: 45px; }
+.pareja { width: 82px; height: 64px; }
+@media (min-width: 700px) { .pareja { width: 170px; height: 133px; } .cartel { width: 260px; height: 83px; left: calc(50% - 130px); } .app { padding-bottom: 100px; } }
+
+/* Mis dibujos: el blanco se funde con el pergamino */
+.mio { mix-blend-mode: multiply; }
+.mio img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.abrazo-1 { z-index: 2; top: 0; left: 6px; width: 70px; height: 64px; }
+.amor-1 { z-index: 2; top: 0; right: 6px; width: 66px; height: 64px; }
+.amor-2 { z-index: 2; bottom: 2px; left: calc(50% - 30px); width: 60px; height: 58px; }
+.app { padding-top: 66px; }
+.ii { opacity: .5; }
+@media (min-width: 700px) { .abrazo-1 { top: 30%; left: 5%; width: 220px; height: 200px; } .amor-1 { top: 35%; right: 6%; width: 200px; height: 200px; }
+  .amor-2 { width: 100px; height: 96px; left: calc(50% - 50px); } }
+
+/* Los dibujos como stickers grandes */
+.mio { mix-blend-mode: normal; padding: 5px; border-radius: 16px; background: #fff; box-shadow: 0 4px 10px #5a2f1655; }
+.abrazo-1 { top: 8px; left: 12px; width: 104px; height: 100px; rotate: -6deg; }
+.amor-1 { top: 8px; right: 12px; width: 100px; height: 100px; rotate: 6deg; }
+.amor-2, .si, .sd { display: none; }
+.app { padding-top: 114px; }
+.mariposa { top: 40px; }
+@media (min-width: 700px) { .abrazo-1 { top: 30%; left: 5%; width: 220px; height: 205px; } .amor-1 { top: 35%; right: 6%; width: 210px; height: 210px; }
+  .app { padding-top: 54px; } .si, .sd { display: block; } .mariposa { top: 12px; } }
+
+/* Dibujos a color, sin fondo */
+.mio { padding: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 4px 5px #5a2f1666); }
+
+/* Solo el corazón */
+.amor-1 { rotate: 0deg; }
+.mariposa { top: 40px; left: 24px; right: auto; }
+
+/* Mis dos dibujos */
+.bufanda { z-index: 2; top: 8px; left: 12px; width: 90px; height: 102px; }
+.parejita { z-index: 2; bottom: 4px; left: calc(50% - 60px); width: 120px; height: 80px; }
+.mariposa { top: 40px; left: calc(50% - 22px); }
+.app { padding-bottom: 92px; }
+@media (min-width: 700px) { .bufanda { top: 12%; left: 6%; width: 210px; height: 235px; } .parejita { bottom: auto; top: 62%; left: 3%; width: 290px; height: 190px; } }

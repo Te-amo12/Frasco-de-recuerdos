@@ -38,6 +38,16 @@
     '🌙': ['#eef7ff', '#8cc8ff', '#3f7fd6']
   };
 
+  // Frasco con tapa, cordel y etiqueta
+  const FRASCO_SVG = `<svg viewBox="0 0 92 118" aria-hidden="true">
+    <path d="M30 24H72Q72 32 82 40Q86 44 86 54V102Q86 114 70 114H32Q16 114 16 102V54Q16 44 20 40Q30 32 30 24Z" fill="#dff4fa" stroke="#2f2a28" stroke-width="2"/>
+    <path d="M22 54V100M80 52V92M28 106Q51 112 74 105" fill="none" stroke="#9fd4e4" stroke-width="3" stroke-linecap="round"/>
+    <rect x="28" y="6" width="46" height="19" rx="5" fill="#c3b49a" stroke="#2f2a28" stroke-width="2"/>
+    <path d="M32 12H70M34 17H68" stroke="#7d705c"/>
+    <path d="M28 25Q51 30 74 25M30 25Q14 14 18 28Q24 32 30 25Q32 36 20 38" fill="none" stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="rotate(18 20 42)"><path d="M8 38L18 28L28 38V62H8Z" fill="#fff4d6" stroke="#2f2a28" stroke-width="1.5"/>
+    <circle cx="18" cy="35" r="2" fill="#8a5a2b"/><text x="18" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#5a2f16"></text></g></svg>`;
+
   // ---------- Fondo y estantería ----------
   function pintarCielo() {
     for (let i = 0; i < 60; i++) {
@@ -69,13 +79,16 @@
       const nombre = formato(mes + '-01', { month: 'long' });
       const boton = crear('button', { className: `frasco ${cuantos ? 'lleno' : 'vacio'}` });
       boton.setAttribute('aria-label', `${nombre} ${anio}: ${cuantos} recuerdos`);
-      const vidrio = crear('span', { className: 'vidrio' });
-      for (const [, , icono] of delMes(mes).slice(0, 12)) {
+      const dibujo = crear('span', { className: 'dibujo', innerHTML: FRASCO_SVG });
+      const estrellitas = crear('span', { className: 'estrellitas' });
+      for (const [, , icono] of delMes(mes)) {
         const mini = crear('em', { textContent: '★' });
         mini.style.color = (TONOS[icono] || TONOS['⭐'])[1];
-        vidrio.append(mini);
+        estrellitas.append(mini);
       }
-      boton.append(vidrio, crear('span', { className: 'etiqueta', textContent: nombre }));
+      dibujo.append(estrellitas);
+      dibujo.querySelector('text').textContent = nombre.slice(0, 3).toUpperCase();
+      boton.append(dibujo, crear('span', { className: 'rotulo', textContent: nombre }));
       boton.addEventListener('click', () => frasco.abrir(i));
       estante.append(boton);
     });
@@ -109,7 +122,7 @@
     const colores = {};                        // un color por ícono
     for (const [icono, tonos] of Object.entries(TONOS)) colores[icono] = sprite(...tonos);
     const dorada = sprite('#fffbe6', '#ffd056', '#f09a1c');
-    const apagada = sprite('#8d86a3', '#615a7a', '#3d3754');
+    const apagada = sprite('#b9b2a8', '#8d857b', '#665e55');
     let destape = 0, metaDestape = 0;
     const polvo = Array.from({ length: 30 }, () => ({ x: Math.random(), y: Math.random(), f: azar(0, 7) }));
 
@@ -187,13 +200,13 @@
     function vidrio(t) {
       const { x, y, w, h } = caja;
       const brillo = g.createLinearGradient(x, 0, x + w, 0);
-      brillo.addColorStop(0, '#ffffff40'); brillo.addColorStop(.18, '#ffffff08');
-      brillo.addColorStop(.8, '#bfe3ff12'); brillo.addColorStop(1, '#ffffff38');
-      g.fillStyle = brillo; g.strokeStyle = '#dcf0ffaa'; g.lineWidth = 3;
+      brillo.addColorStop(0, '#a9dcecdd'); brillo.addColorStop(.18, '#e8f8fccc');
+      brillo.addColorStop(.8, '#e3f6fbcc'); brillo.addColorStop(1, '#a9dcecdd');
+      g.fillStyle = brillo; g.strokeStyle = '#3a302b'; g.lineWidth = 2.5;
       g.beginPath(); g.roundRect(x - 4, y, w + 8, h, [30, 30, 54, 54]); g.fill(); g.stroke();
 
       const corcho = g.createLinearGradient(-w * .28, 0, w * .28, 0);
-      corcho.addColorStop(0, '#8d5d2c'); corcho.addColorStop(.4, '#e5bc80'); corcho.addColorStop(1, '#8d5d2c');
+      corcho.addColorStop(0, '#9c8d74'); corcho.addColorStop(.4, '#d6c9af'); corcho.addColorStop(1, '#9c8d74');
       g.fillStyle = corcho;
       destape += (metaDestape - destape) * .14;
       g.save();
@@ -201,12 +214,12 @@
       g.rotate(destape * .6);
       g.beginPath(); g.roundRect(-w * .28, -H * .035, w * .56, H * .07, 10); g.fill();
       g.restore();
-      g.fillStyle = '#ff5c93';
+      g.fillStyle = '#8a5a2b';
       g.beginPath(); g.roundRect(x + w * .17, y - H * .022, w * .66, H * .028, 6); g.fill();
 
       for (const p of polvo) {
         g.globalAlpha = .25 + .25 * Math.sin(t / 500 + p.f);
-        g.fillStyle = '#fff';
+        g.fillStyle = '#6fb8d0';
         g.fillRect(x + p.x * w, y + 20 + p.y * (h - 50), 2, 2);
       }
       g.globalAlpha = 1;
