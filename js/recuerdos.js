@@ -2,4 +2,5 @@
 const RECUERDOS = [
   ['2026-11-26', 'Razones para amarte', '🧸', 'https://te-amo12.github.io/Razones_para_amarte/'],
   ['2026-11-27', 'Noche de estrellas', '⭐', 'https://te-amo12.github.io/Noche_de_estrellas-/'],
+  ['2026-11-28', 'Jardín de lirios', '🌹', 'https://te-amo12.github.io/Jardin_de_lirios/'],
 ];
