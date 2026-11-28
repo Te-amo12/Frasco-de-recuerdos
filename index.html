@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#120824">
+<meta property="og:title" content="Nuestro frasco de recuerdos 💫">
+<title>Nuestro frasco de recuerdos ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div id="cielo" aria-hidden="true"></div>
+
+<div class="app">
+  <div id="luces" aria-hidden="true"></div>
+  <header>
+    <h1>Nuestros recuerdos</h1>
+    <p id="resumen"></p>
+  </header>
+
+  <form id="buscar" role="search">
+    <input id="texto" placeholder="🔎 Busca: Día 1" aria-label="Buscar por día">
+    <button class="boton">Buscar</button>
+  </form>
+
+  <main id="repisa"></main>
+
+  <main id="detalle" hidden>
+    <nav>
+      <button class="boton suave" id="volver">⬅ Repisa</button>
+      <button class="boton redondo" id="antes" aria-label="Mes anterior">‹</button>
+      <h2 id="mes"></h2>
+      <button class="boton redondo" id="despues" aria-label="Mes siguiente">›</button>
+    </nav>
+    <div class="escenario">
+      <canvas id="lienzo"></canvas>
+      <button class="boton redondo" id="lupa" aria-label="Zoom">🔍</button>
+    </div>
+  </main>
+
+  <p id="aviso" aria-live="polite"></p>
+</div>
+
+<dialog id="tarjeta">
+  <div id="vista"></div>
+  <span id="insignia"></span>
+  <h3 id="nombre"></h3>
+  <p id="fecha"></p>
+  <a class="boton" id="abrir" target="_blank" rel="noopener">Abrir la página 💌</a>
+  <p id="pendiente">Esta página todavía no tiene enlace 🔒</p>
+  <button class="boton suave" id="cerrar">Cerrar</button>
+</dialog>
+
+<script src="js/recuerdos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
