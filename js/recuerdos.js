@@ -5,5 +5,6 @@ const RECUERDOS = [
   ['2026-11-29', 'Avión directo a su destino', '💌', 'https://te-amo12.github.io/Avion_directo_a_su_destino-/'],
   ['2026-11-30', 'Un universo para ti', '🌙', 'https://te-amo12.github.io/Planetario_amor/'],
   ['2026-12-01', 'Nuestro Rincón', '🎄', 'https://te-amo12.github.io/tv-retro-/'],
-  ['2026-12-07', 'Pixel Game', '🎮', 'https://te-amo12.github.io/Pixel_Game/'],
+  ['2026-12-02', 'Pixel Game', '🎮', 'https://te-amo12.github.io/Pixel_Game/'],
+  ['2026-12-03', 'Pecera tortugas', '🐢', 'https://te-amo12.github.io/Pecera_tortugas/'],
 ];
