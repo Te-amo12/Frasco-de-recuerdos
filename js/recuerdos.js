@@ -8,4 +8,5 @@ const RECUERDOS = [
   ['2026-12-02', 'Pixel Game', '🎮', 'https://te-amo12.github.io/Pixel_Game/'],
   ['2026-12-03', 'Pecera tortugas', '🐢', 'https://te-amo12.github.io/Pecera_tortugas/'],
   ['2026-12-04', 'Nave espacial', '🧑‍🚀', 'https://te-amo12.github.io/Estacion_espacial/'],
+  ['2026-12-05', 'Planeta Tierra', '🛩️', 'https://te-amo12.github.io/Planeta_tierra/'],
 ];
